@@ -23,5 +23,23 @@ Example:
 1. Run 'roster.py'
 2. Enter the week number, e.g. '7'
 3. Get your full weekly schedule instantly!
-4. 
-5. 
+
+## Example Output
+
+--- WEEK 7 - CANTEEN DUTY ---
+Double Driver: Mabvuto
+
+Monday: Mabvuto
+Tuesday: Chela
+Wednesday: Davies
+Thursday: Alfred
+Friday: Mabvuto
+
+## Built With
+
+- Python
+
+## Author
+
+**Mavsiz** - Mabvuto Banda
+   
