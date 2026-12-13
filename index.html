@@ -1,61 +1,41 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Canteen Duty Roster - Mavsiz</title>
+<title>Canteen Duty Roster</title>
 <style>
-  body { font-family: Arial; background:
-  #f2f2f2; text-align: center; padding:
-  20px; }
-  .box { background: white; max-width: 400px;
-  margin auto; padding: 20px; border-radius:
-  15px; }
-  input { padding: 10px; font-size: 18px;
-  width: 80%; }
-  button { padding: 12px 20px; font-size 18px;
-  background: green; color: white; border: none;
-  border-radius: 10px; margin-top: 10px; }
-  .result { text-align: left; background:
-  #eef; padding: 15px; border-radius: 10px; margin-top:
-  15px; font-size: 18px; }
+body{background:#f2f2f2;text-align:center;font-family:Arial;padding:20px;color:black}
+.box{background:white;padding:20px;border-radius:10px;max-width:400px;margin:auto}
+h2{color:black}
+p{color:black}
+input{padding:10px;width:80px;font-size:16px;text-align:center}
+button{background:#2e9e4f;color:white;padding:10px 20px;border:none;border-radius:5px;font-size:16px}
 </style>
 </head>
 <body>
-  <div class = "box>
-  <h2> Canteen Duty Roster</h2>
-  <p>By Mavsiz</p>
-  <p>Enter Week Number:</p>
-  <input type="number" id="week"
-  placeholder="numbere.g. 7">
-  <br>
-  <button onclick="makeRoster()">Get Roster</button>
-  <div id="out" class="result"
-  style="display:none"></div>
-  </div>
-  <script>
-  function makeRoster() {
-    let days = 
-  ["Monday","Tuesday","Wednseday","Thursday","Friday"];
-    let double_order =
-  ["Davies","Alfred","Mabvuto","Chela"];
-    let week = 
-  parseInt(document.getElementById("week").value)
-    if (!week) { alert("Enter week number:"); return; }
-    let double_driver = double_order[(week - 1) % 4];
-    let start = 
-  double_order.indexOf(double_driver);
-    let other_drivers = [];
-    for (let i=1; i<4; i++)
-    { other_drivers.push(double_order[(start+i)
-    %4]); }
-    let schedule = [double_driver,
-  other_drivers[0], other_drivers[1],
-  other_drivers[2], double_driver];
-    let html = "<b>--- WEEK " + week + " ---
-      </b><br>Double DriveR: <b>" + double_driver + "</b><br><hr>";
-      for (let i=0; i<5; i++) { html += days[i] + ": <b>" + schedule[i] + "/b><br>"; }
-      let out = document.getElementById("out");
-      out.style.display = "block";
-      out.innerHTML = html;
+<div class="box">
+<h2>Canteen Duty Roster</h2>
+<p>By Mavsiz</p>
+<p>Enter Week Number:</p>
+<input type="number" id="week" placeholder="Week No.">
+<button onclick="makeRoster()">Get Roster</button>
+<div id="out"></div>
+</div>
+<script>
+function makeRoster(){
+let week=document.getElementById("week").value;
+let out=document.getElementById("out");
+if(!week){out.innerHTML="Please enter week number";return;}
+let days=["Monday","Tuesday","Wednesday","Thursday","Friday"];
+let double_order=["Davies","Alfred","Mabvuto","Chela"];
+let double_driver=double_order[(week-1)%4];
+let all_drivers=["Davies","Alfred","Mabvuto","Chela"];
+let start=all_drivers.indexOf(double_driver);
+let other_drivers=[];
+for(let i=1;i<4;i++){other_drivers.push(all_drivers[(start+i)%4]);}
+let schedule=[double_driver,other_drivers[0],other_drivers[1],other_drivers[2],double_driver];
+let html="<b>-- WEEK "+week+" --</b><br><br>";
+for(let i=0;i<5;i++){html+=days[i]+": <b>"+schedule[i]+"</b><br>";}
+out.innerHTML=html;
 }
 </script>
 </body>
